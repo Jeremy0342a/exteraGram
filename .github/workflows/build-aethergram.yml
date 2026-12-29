@@ -24,18 +24,19 @@ jobs:
         env:
           APP_ID: ${{ secrets.APP_ID }}
           APP_HASH: ${{ secrets.APP_HASH }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          PASS: ${{ secrets.KEYSTORE_PASS }}
         run: |
-          PASS=$(openssl rand -hex 16)
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$PASS" ]; then echo "Add secrets KEYSTORE_B64 and KEYSTORE_PASS"; exit 1; fi
           {
             echo "APP_ID = $APP_ID"
             echo "APP_HASH = \"$APP_HASH\""
             echo "MAPS_V2_API = none"
             echo "SIGNING_KEY_PASSWORD = $PASS"
-            echo "SIGNING_KEY_ALIAS = test"
+            echo "SIGNING_KEY_ALIAS = aether"
             echo "SIGNING_KEY_STORE_PASSWORD = $PASS"
           } > API_KEYS
-          keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks -alias test \
-            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Test"
+          echo "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > TMessagesProj/config/exteraGram.jks
       - name: Build
         run: ./gradlew :TMessagesProj:assembleLiteArm64Debug --stacktrace
       - uses: actions/upload-artifact@v4
