@@ -81,7 +81,8 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         };
         imageView.setBackgroundColor(color);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        imageView.setImageDrawable(arrow);
+        imageView.setBackgroundColor(0xff000000);
+        imageView.setImageResource(R.mipmap.aether_foreground);
         addView(imageView, LayoutHelper.createLinear(72, 72, Gravity.CENTER | Gravity.TOP, 0, 28, 0, 0));
 
         titleTextView = new TextView(context);
@@ -111,7 +112,10 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         if (info != null) {
             sb.append(" (").append(PackageInfoCompat.getLongVersionCode(info)).append(")");
         }
+        // Attribution required by exteraGram ADDITIONAL_TERMS.md
+        sb.append("\nBased on exteraGram\nhttps://github.com/exteraSquad/exteraGram");
         subtitleTextView.setText(sb);
+        android.text.util.Linkify.addLinks(subtitleTextView, android.text.util.Linkify.WEB_URLS);
         subtitleTextView.setGravity(Gravity.CENTER);
         subtitleTextView.setLines(0);
         subtitleTextView.setMaxLines(0);
