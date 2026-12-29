@@ -39,6 +39,7 @@ class AetherDesignActivity : BasePreferencesActivity() {
         items.add(uButton(FROM_AVATAR, "Создать из моей аватарки", searchable = false))
         items.add(uButton(FROM_GALLERY, "Выбрать другую картинку", searchable = false))
         items.add(UItem.asShadow("Откроется предпросмотр. Тема сохранится, только если её применить."))
+        items.add(uButton(REPORT, "Скопировать отчёт о вылете", searchable = false))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -53,6 +54,10 @@ class AetherDesignActivity : BasePreferencesActivity() {
                 black = !black
                 AetherAuto.saveStyle(pattern, black)
                 listView.adapter.update(true)
+            }
+            REPORT -> {
+                AndroidUtilities.addToClipboard(AetherCrash.report())
+                toast("Отчёт скопирован, вставьте его в чат")
             }
             FROM_AVATAR -> fromAvatar()
             FROM_GALLERY -> {
@@ -150,5 +155,6 @@ class AetherDesignActivity : BasePreferencesActivity() {
         const val FROM_GALLERY = 5
         const val REQUEST_IMAGE = 7301
         const val AUTO = 6
+        const val REPORT = 7
     }
 }
