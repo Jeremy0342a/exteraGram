@@ -82,7 +82,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         imageView.setBackgroundColor(color);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         imageView.setBackgroundColor(0xff000000);
-        imageView.setImageResource(R.mipmap.aether_foreground);
+        imageView.setImageResource(R.mipmap.aether_icon_9);
         addView(imageView, LayoutHelper.createLinear(72, 72, Gravity.CENTER | Gravity.TOP, 0, 28, 0, 0));
 
         titleTextView = new TextView(context);

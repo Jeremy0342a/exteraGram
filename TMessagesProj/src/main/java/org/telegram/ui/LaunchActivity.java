@@ -7480,6 +7480,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         LocationController.onAppResumed();
         checkWasMutedByAdmin(true);
+        com.aethergram.AetherAuto.check();
         //FileLog.d("UI resume time = " + (SystemClock.elapsedRealtime() - ApplicationLoader.startTime));
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 4096);
         MediaController.getInstance().setFeedbackView(feedbackView = actionBarLayout.getView(), true);
@@ -7725,6 +7726,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         } else if (id == NotificationCenter.mainUserInfoChanged) {
             syncDrawerContainerEnabled();
+            com.aethergram.AetherAuto.check();
         } else if (id == NotificationCenter.attachMenuBotsDidLoad) {
 
         } else if (id == NotificationCenter.needShowAlert) {

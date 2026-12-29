@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aether_bg_0">#0d0202</color>
+    <color name="aether_bg_1">#0d0702</color>
+    <color name="aether_bg_2">#0d0d02</color>
+    <color name="aether_bg_3">#070d02</color>
+    <color name="aether_bg_4">#020d02</color>
+    <color name="aether_bg_5">#020d07</color>
+    <color name="aether_bg_6">#020d0d</color>
+    <color name="aether_bg_7">#02070d</color>
+    <color name="aether_bg_8">#02020d</color>
+    <color name="aether_bg_9">#07020d</color>
+    <color name="aether_bg_10">#0d020d</color>
+    <color name="aether_bg_11">#0d0207</color>
+    <color name="aether_bg_12">#0d0d0d</color>
+</resources>

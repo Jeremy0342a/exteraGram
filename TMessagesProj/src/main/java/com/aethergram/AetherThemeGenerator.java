@@ -87,7 +87,7 @@ public final class AetherThemeGenerator {
     }
 
     /** {primary hue, secondary hue, colorfulness} */
-    private static float[] dominantHues(Bitmap image) {
+    static float[] dominantHues(Bitmap image) {
         double[] bins = new double[36];
         double total = 0;
         int count = 0;

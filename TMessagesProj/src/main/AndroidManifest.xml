@@ -253,6 +253,188 @@
                 <data android:mimeType="vnd.android.cursor.item/vnd.org.telegram.messenger.android.call.video"/>
             </intent-filter>
         </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon0"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_0"
+            android:roundIcon="@mipmap/aether_icon_0">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon1"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_1"
+            android:roundIcon="@mipmap/aether_icon_1">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon2"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_2"
+            android:roundIcon="@mipmap/aether_icon_2">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon3"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_3"
+            android:roundIcon="@mipmap/aether_icon_3">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon4"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_4"
+            android:roundIcon="@mipmap/aether_icon_4">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon5"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_5"
+            android:roundIcon="@mipmap/aether_icon_5">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon6"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_6"
+            android:roundIcon="@mipmap/aether_icon_6">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon7"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_7"
+            android:roundIcon="@mipmap/aether_icon_7">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon8"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_8"
+            android:roundIcon="@mipmap/aether_icon_8">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon9"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_9"
+            android:roundIcon="@mipmap/aether_icon_9">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon10"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_10"
+            android:roundIcon="@mipmap/aether_icon_10">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon11"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_11"
+            android:roundIcon="@mipmap/aether_icon_11">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="com.aethergram.Icon12"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/aether_icon_12"
+            android:roundIcon="@mipmap/aether_icon_12">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
         <activity
             android:name="org.telegram.ui.BubbleActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode|smallestScreenSize|screenLayout"

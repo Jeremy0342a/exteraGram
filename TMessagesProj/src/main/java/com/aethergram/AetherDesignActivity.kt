@@ -22,13 +22,15 @@ import java.io.InputStream
 
 class AetherDesignActivity : BasePreferencesActivity() {
 
-    private var pattern = AetherThemeGenerator.PATTERN_LILIES
-    private var black = true
+    private var pattern = AetherAuto.pattern()
+    private var black = AetherAuto.black()
     private var busy = false
 
     override fun getTitle(): String = "Дизайн из картинки"
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        items.add(uCheck(AUTO, "Менять цвета вслед за аватаркой", AetherAuto.isEnabled(), searchable = false))
+        items.add(UItem.asShadow("Тема и иконка обновятся после смены аватарки. Узор и фон берутся из настроек ниже. Ярлык на рабочем столе может переместиться."))
         items.add(UItem.asHeader("Узор"))
         items.add(uCheck(LILIES, "Лилии по углам", pattern == AetherThemeGenerator.PATTERN_LILIES, searchable = false))
         items.add(uCheck(PETALS, "Летящие лепестки", pattern == AetherThemeGenerator.PATTERN_PETALS, searchable = false))
@@ -41,10 +43,15 @@ class AetherDesignActivity : BasePreferencesActivity() {
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
+            AUTO -> {
+                AetherAuto.setEnabled(!AetherAuto.isEnabled(), pattern, black)
+                listView.adapter.update(true)
+            }
             LILIES -> togglePattern(AetherThemeGenerator.PATTERN_LILIES)
             PETALS -> togglePattern(AetherThemeGenerator.PATTERN_PETALS)
             BLACK -> {
                 black = !black
+                AetherAuto.saveStyle(pattern, black)
                 listView.adapter.update(true)
             }
             FROM_AVATAR -> fromAvatar()
@@ -57,6 +64,7 @@ class AetherDesignActivity : BasePreferencesActivity() {
 
     private fun togglePattern(value: Int) {
         pattern = if (pattern == value) AetherThemeGenerator.PATTERN_NONE else value
+        AetherAuto.saveStyle(pattern, black)
         listView.adapter.update(true)
     }
 
@@ -141,5 +149,6 @@ class AetherDesignActivity : BasePreferencesActivity() {
         const val FROM_AVATAR = 4
         const val FROM_GALLERY = 5
         const val REQUEST_IMAGE = 7301
+        const val AUTO = 6
     }
 }

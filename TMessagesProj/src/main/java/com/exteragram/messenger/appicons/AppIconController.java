@@ -88,6 +88,7 @@ public final class AppIconController {
     }
 
     public static void setIcon(AppIcon icon) {
+        com.aethergram.AetherAuto.disable(); // a manual choice wins over auto colors
         selectedIcon = icon;
         final List<AppIcon> all = getAllIcons();
         Utilities.globalQueue.postRunnable(() -> applyIcon(icon, all));
@@ -110,6 +111,7 @@ public final class AppIconController {
     public static void fixLauncherIconIfNeeded() {
         final List<AppIcon> all = getAllIcons();
         final AppIcon fallback = getDefaultIcon();
+        if (com.aethergram.AetherAuto.hasIcon()) return;
         Utilities.globalQueue.postRunnable(() -> {
             for (AppIcon icon : all) {
                 if (isEnabled(icon)) {
