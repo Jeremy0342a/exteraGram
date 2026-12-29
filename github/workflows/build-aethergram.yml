@@ -1,0 +1,47 @@
+# Put into your exteraGram fork as .github/workflows/build-aethergram.yml
+# First test build of the unmodified base. Secrets needed: APP_ID, APP_HASH
+name: Build APK
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+      - name: Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+          sudo apt-get update && sudo apt-get install -y ninja-build yasm nasm
+      - name: Keys
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+        run: |
+          PASS=$(openssl rand -hex 16)
+          {
+            echo "APP_ID = $APP_ID"
+            echo "APP_HASH = \"$APP_HASH\""
+            echo "MAPS_V2_API = none"
+            echo "SIGNING_KEY_PASSWORD = $PASS"
+            echo "SIGNING_KEY_ALIAS = test"
+            echo "SIGNING_KEY_STORE_PASSWORD = $PASS"
+          } > API_KEYS
+          # temporary key: each build is signed differently, reinstall to update
+          keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks -alias test \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Test"
+      - name: Build
+        run: ./gradlew :TMessagesProj:assembleLiteArm64Debug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: TMessagesProj/build/outputs/apk/**/*.apk
