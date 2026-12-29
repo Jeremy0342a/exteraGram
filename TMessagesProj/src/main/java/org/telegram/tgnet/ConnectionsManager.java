@@ -476,6 +476,21 @@ public class ConnectionsManager extends BaseController {
         try {
             String requestName = object.getClass().getSimpleName();
 
+            if (com.aethergram.AetherGhost.shouldBlock(object)) {
+                // Reported as an error so callers do not treat a null response as success
+                TLRPC.TL_error ghostError = new TLRPC.TL_error();
+                ghostError.code = 400;
+                ghostError.text = "AETHER_GHOST";
+                Utilities.stageQueue.postRunnable(() -> {
+                    if (onComplete != null) {
+                        onComplete.run(null, ghostError);
+                    } else if (onCompleteTimestamp != null) {
+                        onCompleteTimestamp.run(null, ghostError, 0);
+                    }
+                });
+                return;
+            }
+
             TLObject modifiedRequest = hooks.executePreRequestHook(requestName, currentAccount, object);
             if (modifiedRequest == null) {
                 if (BuildVars.LOGS_ENABLED) {
