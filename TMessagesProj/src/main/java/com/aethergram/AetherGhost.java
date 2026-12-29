@@ -27,13 +27,11 @@ public final class AetherGhost {
         prefs().edit().putBoolean(key, value).apply();
     }
 
-    /** Returns true if the request must not be sent. May rewrite the request. */
+    /** Returns true if the request must not be sent. */
     public static boolean shouldBlock(TLObject request) {
         if (request instanceof TL_account.updateStatus) {
-            if (get(HIDE_ONLINE)) {
-                ((TL_account.updateStatus) request).offline = true;
-            }
-            return false;
+            // even offline=true moves "last seen" to now, so report nothing at all
+            return get(HIDE_ONLINE);
         }
         if (request instanceof TLRPC.TL_messages_setTyping
                 || request instanceof TLRPC.TL_messages_setEncryptedTyping) {
