@@ -115,6 +115,26 @@ public final class AetherAuto {
         if (info == null) return;
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needSetDayNightTheme, info, false, null, -1);
         AetherGhost.prefs().edit().putLong("auto_photo", photoId).putInt("auto_icon", icon).apply();
+    }
+
+    private static boolean background;
+
+    public static void onForeground() {
+        background = false;
+        AndroidUtilities.cancelRunOnUIThread(switchIcon);
+        check();
+    }
+
+    /** Switching launcher entries can close the open window, so it waits until the app is hidden. */
+    public static void onBackground() {
+        background = true;
+        AndroidUtilities.cancelRunOnUIThread(switchIcon);
+        AndroidUtilities.runOnUIThread(switchIcon, 5000);
+    }
+
+    private static final Runnable switchIcon = () -> {
+        int icon = AetherGhost.prefs().getInt("auto_icon", -1);
+        if (!background || !isEnabled() || icon < 0) return;
         Utilities.globalQueue.postRunnable(() -> {
             // enable the new launcher entry first so the app never has none
             setComponent(alias(icon), true);
@@ -122,7 +142,7 @@ public final class AetherAuto {
             Context context = ApplicationLoader.applicationContext;
             for (AppIcon other : AppIconController.getAllIcons()) setComponent(other.getComponentName(context), false);
         });
-    }
+    };
 
     private static ComponentName alias(int index) {
         return new ComponentName(ApplicationLoader.applicationContext.getPackageName(), "com.aethergram.Icon" + index);
